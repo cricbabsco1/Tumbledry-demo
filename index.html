@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumbledry — Premium Cleaning & Laundry Service</title>
+  <meta name="description" content="Tumbledry offers premium dry cleaning, shoe cleaning, steam cleaning, and laundry services with fast pickup and delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fcfbf8;
+      --surface:#ffffff;
+      --surface-2:#f6f3ee;
+      --text:#161d29;
+      --muted:#6f7784;
+      --accent:#15233c;
+      --accent-2:#223557;
+      --line:rgba(21,35,60,.09);
+      --shadow:0 18px 50px rgba(21,35,60,.09);
+      --shadow-lg:0 30px 80px rgba(21,35,60,.14);
+      --radius:24px;
+      --radius-sm:16px;
+      --container:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(21,35,60,.06), transparent 28%),
+        radial-gradient(circle at 95% 15%, rgba(21,35,60,.05), transparent 22%),
+        linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+      color:var(--text);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    img,svg{display:block;max-width:100%}
+
+    .container{
+      width:min(calc(100% - 2rem),var(--container));
+      margin-inline:auto;
+    }
+
+    .section{
+      padding:4.5rem 0;
+      position:relative;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.45rem .8rem;
+      border-radius:999px;
+      background:rgba(21,35,60,.06);
+      border:1px solid rgba(21,35,60,.08);
+      color:var(--accent);
+      font-size:.82rem;
+      font-weight:700;
+      letter-spacing:.02em;
+      margin-bottom:1rem;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(21,35,60,.08);
+    }
+
+    .section-head{
+      max-width:720px;
+      margin-bottom:2rem;
+    }
+
+    .section-head h2{
+      margin:0 0 .8rem;
+      font-size:clamp(1.9rem,4vw,3rem);
+      line-height:1.08;
+      letter-spacing:-.03em;
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .topbar{
+      background:var(--accent);
+      color:#fff;
+      font-size:.9rem;
+      padding:.65rem 0;
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:.5rem;
+      text-align:center;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      transition:.3s ease;
+      backdrop-filter:saturate(150%) blur(10px);
+      background:rgba(252,251,248,.72);
+      border-bottom:1px solid transparent;
+    }
+
+    header.scrolled{
+      background:rgba(252,251,248,.9);
+      border-color:var(--line);
+      box-shadow:0 8px 30px rgba(21,35,60,.05);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:78px;
+      gap:1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+      font-weight:800;
+      color:var(--accent);
+      letter-spacing:-.03em;
+      font-size:1.1rem;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(180deg,var(--accent) 0%, var(--accent-2) 100%);
+      color:#fff;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .brand-mark::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -55% auto;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:rgba(255,255,255,.1);
+    }
+
+    .nav-links{
+      display:none;
+      align-items:center;
+      gap:1.5rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .nav-links a{
+      transition:.2s ease;
+      position:relative;
+    }
+
+    .nav-links a:hover{color:var(--accent)}
+
+    .nav-cta{
+      display:none;
+      align-items:center;
+      gap:.75rem;
+    }
+
+    .menu-btn{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+
+    .menu-btn svg{transition:.25s ease}
+    .menu-btn.active svg{transform:rotate(90deg)}
+
+    .mobile-menu{
+      display:grid;
+      grid-template-rows:0fr;
+      transition:.3s ease;
+      overflow:hidden;
+    }
+
+    .mobile-menu.open{grid-template-rows:1fr}
+    .mobile-menu-inner{
+      overflow:hidden;
+      border-top:1px solid var(--line);
+    }
+
+    .mobile-menu-content{
+      padding:1rem 0 1.25rem;
+      display:grid;
+      gap:.5rem;
+    }
+
+    .mobile-menu a{
+      padding:.9rem 0;
+      color:var(--muted);
+      font-weight:600;
+      border-bottom:1px solid rgba(21,35,60,.05);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      padding:.92rem 1.2rem;
+      border-radius:999px;
+      font-weight:700;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      border:1px solid transparent;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-primary{
+      background:linear-gradient(180deg,var(--accent) 0%,var(--accent-2) 100%);
+      color:#fff;
+      box-shadow:0 16px 28px rgba(21,35,60,.18);
+    }
+
+    .btn-primary:hover{
+      box-shadow:0 20px 35px rgba(21,35,60,.24);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:var(--accent);
+      border-color:var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .btn-secondary:hover{
+      background:#fdfdfd;
+    }
+
+    .hero{
+      padding:3.5rem 0 4.5rem;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      gap:2.5rem;
+      align-items:center;
+    }
+
+    .hero-copy{
+      max-width:680px;
+    }
+
+    .hero-copy h1{
+      margin:0 0 1rem;
+      font-size:clamp(2.6rem,7vw,5rem);
+      line-height:.98;
+      letter-spacing:-.055em;
+    }
+
+    .hero-copy p{
+      margin:0 0 1.5rem;
+      color:var(--muted);
+      font-size:1.06rem;
+      max-width:640px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.85rem;
+      margin-bottom:1.25rem;
+    }
+
+    .hero-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.7rem;
+    }
+
+    .meta-chip{
+      padding:.72rem .95rem;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      color:var(--accent);
+      font-size:.92rem;
+      font-weight:600;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-visual-wrap{
+      position:relative;
+    }
+
+    .hero-visual{
+      background:linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.98) 100%);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:32px;
+      padding:1.2rem;
+      box-shadow:var(--shadow-lg);
+      position:relative;
+      overflow:hidden;
+      min-height:420px;
+    }
+
+    .hero-visual::before{
+      content:"";
+      position:absolute;
+      inset:auto auto -18% -10%;
+      width:220px;
+      height:220px;
+      background:radial-gradient(circle, rgba(21,35,60,.08), transparent 65%);
+      border-radius:50%;
+    }
+
+    .dashboard{
+      position:relative;
+      z-index:1;
+      background:linear-gradient(180deg,#fff 0%,#fbfaf7 100%);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:1rem;
+      height:100%;
+    }
+
+    .dashboard-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      margin-bottom:1rem;
+    }
+
+    .dashboard-top h3{
+      margin:0;
+      font-size:1rem;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.45rem .7rem;
+      border-radius:999px;
+      background:rgba(21,35,60,.07);
+      color:var(--accent);
+      font-size:.82rem;
+      font-weight:700;
+    }
+
+    .dashboard-main{
+      display:grid;
+      gap:.8rem;
+    }
+
+    .garment{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:.9rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.75rem;
+      box-shadow:0 10px 18px rgba(21,35,60,.04);
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .garment:nth-child(2){animation-delay:.4s}
+    .garment:nth-child(3){animation-delay:.8s}
+
+    .garment-left{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+      min-width:0;
+    }
+
+    .icon-wrap{
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:rgba(21,35,60,.06);
+      color:var(--accent);
+      flex:0 0 auto;
+    }
+
+    .garment strong{
+      display:block;
+      font-size:.95rem;
+    }
+
+    .garment span{
+      color:var(--muted);
+      font-size:.84rem;
+    }
+
+    .status{
+      font-size:.8rem;
+      font-weight:700;
+      color:var(--accent);
+      padding:.4rem .65rem;
+      border-radius:999px;
+      background:rgba(21,35,60,.06);
+      flex:0 0 auto;
+    }
+
+    .visual-footer{
+      margin-top:1rem;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:.8rem;
+    }
+
+    .mini-card{
+      background:linear-gradient(180deg,#fff 0%,#f8f5f0 100%);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:1rem;
+    }
+
+    .mini-card strong{
+      display:block;
+      font-size:1.3rem;
+      letter-spacing:-.03em;
+      margin-bottom:.15rem;
+    }
+
+    .mini-card span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .float-badge{
+      position:absolute;
+      z-index:2;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:18px;
+      padding:.85rem .95rem;
+      font-weight:700;
+      color:var(--accent);
+      display:flex;
+      align-items:center;
+      gap:.65rem;
+    }
+
+    .float-badge svg{color:var(--accent)}
+    .badge-a{
+      top:1rem;
+      right:-.5rem;
+      animation:float 5.5s ease-in-out infinite;
+    }
+
+    .badge-b{
+      bottom:1rem;
+      left:-.5rem;
+      animation:float 6s ease-in-out infinite .5s;
+    }
+
+    .services-grid,
+    .why-grid,
+    .testimonials-grid{
+      display:grid;
+      gap:1rem;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff 0%,#fdfcf9 100%);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:1.2rem;
+      box-shadow:var(--shadow);
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      height:100%;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 24px 44px rgba(21,35,60,.12);
+      border-color:rgba(21,35,60,.15);
+    }
+
+    .service-icon,
+    .why-icon{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:rgba(21,35,60,.07);
+      color:var(--accent);
+      margin-bottom:1rem;
+    }
+
+    .card h3{
+      margin:.2rem 0 .45rem;
+      font-size:1.15rem;
+      letter-spacing:-.02em;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .card .link{
+      margin-top:1rem;
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      color:var(--accent);
+      font-weight:700;
+      font-size:.94rem;
+    }
+
+    .steps{
+      display:grid;
+      gap:1rem;
+      position:relative;
+    }
+
+    .step{
+      position:relative;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:1.25rem;
+      box-shadow:var(--shadow);
+    }
+
+    .step-num{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color:#fff;
+      background:linear-gradient(180deg,var(--accent) 0%,var(--accent-2) 100%);
+      margin-bottom:1rem;
+      box-shadow:0 14px 22px rgba(21,35,60,.18);
+    }
+
+    .step h3{
+      margin:0 0 .4rem;
+      font-size:1.08rem;
+    }
+
+    .step p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .quote-section{
+      padding:5rem 0;
+    }
+
+    .quote-box{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg,var(--accent) 0%,#1c2d4d 48%,#253a61 100%);
+      color:#fff;
+      border-radius:32px;
+      padding:1.25rem;
+      box-shadow:var(--shadow-lg);
+    }
+
+    .quote-box::before,
+    .quote-box::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.06);
+      filter:blur(2px);
+    }
+
+    .quote-box::before{
+      width:320px;
+      height:320px;
+      top:-140px;
+      right:-80px;
+    }
+
+    .quote-box::after{
+      width:260px;
+      height:260px;
+      bottom:-120px;
+      left:-80px;
+    }
+
+    .quote-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      gap:1.25rem;
+      align-items:center;
+    }
+
+    .quote-copy h2{
+      margin:0 0 .9rem;
+      font-size:clamp(2rem,4.5vw,3.4rem);
+      line-height:1.03;
+      letter-spacing:-.04em;
+    }
+
+    .quote-copy p{
+      margin:0 0 1.2rem;
+      color:rgba(255,255,255,.78);
+      max-width:540px;
+    }
+
+    .quote-points{
+      display:grid;
+      gap:.8rem;
+    }
+
+    .quote-point{
+      display:flex;
+      align-items:flex-start;
+      gap:.75rem;
+      color:#fff;
+      font-weight:600;
+    }
+
+    .quote-point span{
+      color:rgba(255,255,255,.76);
+      font-weight:500;
+      display:block;
+    }
+
+    .check{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.1);
+      flex:0 0 auto;
+    }
+
+    .form-card{
+      background:rgba(255,255,255,.96);
+      color:var(--text);
+      border-radius:26px;
+      padding:1rem;
+      border:1px solid rgba(255,255,255,.2);
+      box-shadow:0 20px 40px rgba(0,0,0,.12);
+    }
+
+    .form-card h3{
+      margin:.15rem 0 .9rem;
+      color:var(--accent);
+      font-size:1.2rem;
+      letter-spacing:-.02em;
+    }
+
+    .form-grid{
+      display:grid;
+      gap:.85rem;
+    }
+
+    .field{
+      display:grid;
+      gap:.4rem;
+    }
+
+    .field label{
+      font-size:.9rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border:1px solid rgba(21,35,60,.12);
+      border-radius:16px;
+      background:#fff;
+      padding:.95rem 1rem;
+      color:var(--text);
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+      resize:vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color:rgba(21,35,60,.35);
+      box-shadow:0 0 0 4px rgba(21,35,60,.08);
+    }
+
+    .form-note{
+      color:var(--muted);
+      font-size:.85rem;
+      margin-top:.8rem;
+    }
+
+    .testimonials .card{
+      padding:1.3rem;
+    }
+
+    .stars{
+      display:flex;
+      gap:.25rem;
+      color:#d9a93b;
+      margin-bottom:.9rem;
+    }
+
+    .quote-mark{
+      color:var(--accent);
+      opacity:.18;
+      margin-bottom:.25rem;
+    }
+
+    .testimonial-meta{
+      margin-top:1rem;
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+    }
+
+    .avatar{
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#e8ebf2 0%,#d8dfeb 100%);
+      display:grid;
+      place-items:center;
+      color:var(--accent);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+
+    .testimonial-meta strong{
+      display:block;
+      font-size:.96rem;
+    }
+
+    .testimonial-meta span{
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    footer{
+      padding:1.5rem 0 2rem;
+      border-top:1px solid var(--line);
+      background:rgba(255,255,255,.55);
+      backdrop-filter:blur(10px);
+    }
+
+    .footer-grid{
+      display:grid;
+      gap:1.5rem;
+    }
+
+    .footer-brand p,
+    .footer-col p,
+    .footer-col a{
+      color:var(--muted);
+      margin:.35rem 0 0;
+      font-size:.95rem;
+    }
+
+    .footer-col h4{
+      margin:0 0 .7rem;
+      color:var(--accent);
+      font-size:1rem;
+    }
+
+    .socials{
+      display:flex;
+      gap:.7rem;
+      flex-wrap:wrap;
+      margin-top:.9rem;
+    }
+
+    .socials a{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      color:var(--accent);
+      transition:.2s ease;
+    }
+
+    .socials a:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 26px rgba(21,35,60,.12);
+    }
+
+    .footer-bottom{
+      margin-top:1.5rem;
+      padding-top:1rem;
+      border-top:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:opacity .8s ease, transform .8s ease;
+      will-change:opacity,transform;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:none;
+    }
+
+    .toast{
+      position:fixed;
+      right:1rem;
+      bottom:1rem;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-lg);
+      padding:1rem 1.1rem;
+      border-radius:18px;
+      color:var(--accent);
+      font-weight:700;
+      max-width:320px;
+      transform:translateY(18px);
+      opacity:0;
+      pointer-events:none;
+      transition:.3s ease;
+      z-index:100;
+    }
+
+    .toast.show{
+      transform:none;
+      opacity:1;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+    }
+
+    @media (min-width:700px){
+      .services-grid,
+      .why-grid,
+      .testimonials-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .steps{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .footer-grid{
+        grid-template-columns:1.5fr 1fr 1fr 1fr;
+      }
+
+      .footer-bottom{
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:center;
+      }
+
+      .form-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .field.full{grid-column:1 / -1}
+    }
+
+    @media (min-width:980px){
+      .nav-links,
+      .nav-cta{
+        display:flex;
+      }
+
+      .menu-btn,
+      .mobile-menu{
+        display:none;
+      }
+
+      .hero{
+        padding:5rem 0 6rem;
+      }
+
+      .hero-grid{
+        grid-template-columns:1.07fr .93fr;
+      }
+
+      .services-grid{
+        grid-template-columns:repeat(4,1fr);
+      }
+
+      .why-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .quote-grid{
+        grid-template-columns:1.05fr .95fr;
+        padding:1.2rem;
+      }
+
+      .quote-box{
+        padding:2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Premium cleaning with free pickup & delivery in select areas</span>
+    </div>
+  </div>
+
+  <header id="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#home" class="brand" aria-label="Tumbledry home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M6 7C6 5.343 7.343 4 9 4H15C16.657 4 18 5.343 18 7V17C18 18.657 16.657 20 15 20H9C7.343 20 6 18.657 6 17V7Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 8H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M9 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M9 16H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Tumbledry</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#why-us">Why Choose Us</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn btn-secondary" href="#quote">Get a Free Quote</a>
+          <a class="btn btn-primary" href="#quote">Book a Pickup</a>
+        </div>
+
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+          <div class="mobile-menu-content">
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#why-us">Why Choose Us</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+            <a class="btn btn-secondary" href="#quote">Get a Free Quote</a>
+            <a class="btn btn-primary" href="#quote">Book a Pickup</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Professional Cleaning, Delivered Right</div>
+          <h1>Premium garment care for the way you live.</h1>
+          <p>
+            Tumbledry brings expert dry cleaning, shoe cleaning, steam cleaning, and laundry service to your doorstep—clean, dependable, and thoughtfully handled from pickup to delivery.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Book a Pickup</a>
+            <a class="btn btn-secondary" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-meta" aria-label="Highlights">
+            <div class="meta-chip">48-hour average turnaround</div>
+            <div class="meta-chip">Eco-conscious cleaning</div>
+            <div class="meta-chip">Trusted expert care</div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap reveal">
+          <div class="float-badge badge-a">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.85 8.15L21.5 9.06L16.75 13.69L17.94 20.3L12 17L6.06 20.3L7.25 13.69L2.5 9.06L9.15 8.15L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            4.9/5 rated by local customers
+          </div>
+          <div class="float-badge badge-b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7 18C5.343 18 4 16.657 4 15V10.5C4 8.015 6.015 6 8.5 6H15.5C17.985 6 20 8.015 20 10.5V15C20 16.657 18.657 18 17 18H7Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 6V5C8 3.895 8.895 3 10 3H14C15.105 3 16 3.895 16 5V6" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            Free pickup on qualifying orders
+          </div>
+
+          <div class="hero-visual">
+            <div class="dashboard">
+              <div class="dashboard-top">
+                <div>
+                  <h3>Today’s pickup schedule</h3>
+                  <span style="color:var(--muted);font-size:.88rem;">Handled with premium care</span>
+                </div>
+                <div class="pill">4–6 PM Slot</div>
+              </div>
+
+              <div class="dashboard-main">
+                <div class="garment">
+                  <div class="garment-left">
+                    <div class="icon-wrap">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M9.5 4L12 6L14.5 4L18 6.5L16.5 10V20H7.5V10L6 6.5L9.5 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Dry Cleaning</strong>
+                      <span>Pressed, protected, premium finish</span>
+                    </div>
+                  </div>
+                  <div class="status">Queued</div>
+                </div>
+
+                <div class="garment">
+                  <div class="garment-left">
+                    <div class="icon-wrap">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 15C7.5 12 10 9.5 15 8.5L18 11.5C17 16.5 14.5 19 11.5 20L6 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M13 8L16 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Shoe Cleaning</strong>
+                      <span>Deep clean, deodorize, restore</span>
+                    </div>
+                  </div>
+                  <div class="status">Picked Up</div>
+                </div>
+
+                <div class="garment">
+                  <div class="garment-left">
+                    <div class="icon-wrap">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 18C8 14 16 14 16 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M10 6C10 4.9 10.9 4 12 4C13.1 4 14 4.9 14 6C14 8 12 8.5 12 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M6 14C6 11 18 11 18 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <strong>Steam Cleaning</strong>
+                      <span>Refresh upholstery and fabrics</span>
+                    </div>
+                  </div>
+                  <div class="status">Delivered</div>
+                </div>
+              </div>
+
+              <div class="visual-footer">
+                <div class="mini-card">
+                  <strong>24/7</strong>
+                  <span>Online booking in under a minute</span>
+                </div>
+                <div class="mini-card">
+                  <strong>Eco-safe</strong>
+                  <span>Gentler solvents and mindful processes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Our Services</div>
+          <h2>Specialist cleaning for everyday essentials and premium pieces.</h2>
+          <p>Thoughtful handling, spotless results, and a polished finish across every service.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card reveal">
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M9.5 4L12 6L14.5 4L18 6.5L16.5 10V20H7.5V10L6 6.5L9.5 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Dry Cleaning</h3>
+            <p>Professional care for formalwear, delicate fabrics, workwear, and garments that deserve expert finishing.</p>
+            <span class="link">Crisp results, lasting care</span>
+          </article>
+
+          <article class="card reveal">
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M6 15C7.5 12 10 9.5 15 8.5L18 11.5C17 16.5 14.5 19 11.5 20L6 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M13 8L16 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Shoe Cleaning</h3>
+            <p>Restore sneakers, leather, and everyday pairs with deep cleaning, odor treatment, and finish protection.</p>
+            <span class="link">Fresh look, renewed feel</span>
+          </article>
+
+          <article class="card reveal">
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M8 18C8 14 16 14 16 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M10 6C10 4.9 10.9 4 12 4C13.1 4 14 4.9 14 6C14 8 12 8.5 12 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M6 14C6 11 18 11 18 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Steam Cleaning</h3>
+            <p>Refresh upholstery, curtains, and home fabrics with hygienic steam treatment that lifts dirt and revives texture.</p>
+            <span class="link">Deep refresh, gentle touch</span>
+          </article>
+
+          <article class="card reveal">
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 4.5V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Laundry</h3>
+            <p>Reliable wash-and-fold service for busy homes and professionals—clean, soft, neatly packed, and on time.</p>
+            <span class="link">Everyday convenience, elevated</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">How It Works</div>
+          <h2>Simple from start to spotless finish.</h2>
+          <p>Book in minutes and let us handle the rest.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Schedule</h3>
+            <p>Choose your service, tell us what needs care, and select a pickup time that suits your day.</p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Pickup</h3>
+            <p>Our team collects your items from home or office and logs them in for professional treatment.</p>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Delivered Clean</h3>
+            <p>Your garments and items return fresh, finished, and ready to wear, use, or store.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Why Choose Us</div>
+          <h2>Care that feels dependable, polished, and easy.</h2>
+          <p>We combine reliable service with premium handling—so your clothes and home fabrics always receive the attention they deserve.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="card reveal">
+            <div class="why-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Fast Turnaround</h3>
+            <p>Quick, consistent service windows and dependable delivery that keep your routine moving without compromise.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="why-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20C16 17.5 18 14.7 18 11.5C18 8.8 15.8 7 13.8 7C12.8 7 12.2 7.4 12 7.7C11.8 7.4 11.2 7 10.2 7C8.2 7 6 8.8 6 11.5C6 14.7 8 17.5 12 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M12 7C12 5.2 13.3 4 15 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Eco-Friendly Approach</h3>
+            <p>Mindful methods and gentler cleaning processes that are better for fabrics and more considerate of the environment.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="why-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L19 7V12C19 16.5 16 20 12 21C8 20 5 16.5 5 12V7L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M9.2 12.2L11.2 14.2L15.2 10.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Expert Care</h3>
+            <p>From delicate garments to specialty shoes and home fabrics, every item is treated with skill and attention to detail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="quote">
+      <div class="container">
+        <div class="quote-box reveal">
+          <div class="quote-grid">
+            <div class="quote-copy">
+              <div class="eyebrow" style="background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.1)">Get a Free Quote</div>
+              <h2>Professional cleaning, priced with clarity.</h2>
+              <p>Tell us what you need cleaned and we’ll recommend the right service with a clear estimate and the next available pickup slot.</p>
+
+              <div class="quote-points">
+                <div class="quote-point">
+                  <div class="check">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12L10 17L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div>Transparent pricing <span>No surprises—just straightforward quotes based on service and item type.</span></div>
+                </div>
+                <div class="quote-point">
+                  <div class="check">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12L10 17L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div>Pickup convenience <span>Choose a time window that works for home, office, or recurring service.</span></div>
+                </div>
+                <div class="quote-point">
+                  <div class="check">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12L10 17L19 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div>Premium handling <span>Care plans tailored to garments, fabric sensitivity, and finish preference.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <form class="form-card" id="quote-form">
+              <h3>Request your pickup</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+                </div>
+                <div class="field">
+                  <label for="service">Service</label>
+                  <select id="service" name="service" required>
+                    <option value="">Select a service</option>
+                    <option>Dry Cleaning</option>
+                    <option>Shoe Cleaning</option>
+                    <option>Steam Cleaning</option>
+                    <option>Laundry</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="slot">Preferred pickup</label>
+                  <select id="slot" name="slot" required>
+                    <option value="">Choose a time slot</option>
+                    <option>Today · 10 AM – 1 PM</option>
+                    <option>Today · 4 PM – 7 PM</option>
+                    <option>Tomorrow · 10 AM – 1 PM</option>
+                    <option>Tomorrow · 4 PM – 7 PM</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="details">What needs cleaning?</label>
+                  <textarea id="details" name="details" rows="4" placeholder="e.g. 3 shirts, 1 blazer, 2 pairs of sneakers"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:.9rem;">Get My Quote</button>
+              <div class="form-note">We’ll confirm your quote and pickup availability shortly.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Testimonials</div>
+          <h2>Trusted by busy professionals, families, and detail-lovers.</h2>
+          <p>Clean results are expected. The reliability is what customers remember.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="card reveal">
+            <div class="stars" aria-label="5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <svg class="quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 11H6.5C6.7 8 8.2 6.5 11 6V3C6.7 3.8 4 7.1 4 12V18H10V11ZM20 11H16.5C16.7 8 18.2 6.5 21 6V3C16.7 3.8 14 7.1 14 12V18H20V11Z"/>
+            </svg>
+            <p>The pickup was right on time, my shirts came back perfectly pressed, and the whole experience felt premium without being fussy.</p>
+            <div class="testimonial-meta">
+              <div class="avatar">AL</div>
+              <div>
+                <strong>Aisha L.</strong>
+                <span>Dry Cleaning Customer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="stars" aria-label="5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <svg class="quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 11H6.5C6.7 8 8.2 6.5 11 6V3C6.7 3.8 4 7.1 4 12V18H10V11ZM20 11H16.5C16.7 8 18.2 6.5 21 6V3C16.7 3.8 14 7.1 14 12V18H20V11Z"/>
+            </svg>
+            <p>I sent in two pairs of sneakers and was honestly impressed. They looked refreshed, clean, and ready to wear again.</p>
+            <div class="testimonial-meta">
+              <div class="avatar">MR</div>
+              <div>
+                <strong>Marcus R.</strong>
+                <span>Shoe Cleaning Customer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="stars" aria-label="5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <svg class="quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 11H6.5C6.7 8 8.2 6.5 11 6V3C6.7 3.8 4 7.1 4 12V18H10V11ZM20 11H16.5C16.7 8 18.2 6.5 21 6V3C16.7 3.8 14 7.1 14 12V18H20V11Z"/>
+            </svg>
+            <p>We use Tumbledry for weekly laundry and occasional steam cleaning. Friendly service, quick turnaround, and consistently excellent results.</p>
+            <div class="testimonial-meta">
+              <div class="avatar">SP</div>
+              <div>
+                <strong>Sophia P.</strong>
+                <span>Laundry & Home Care Customer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand" style="margin-bottom:.65rem;display:inline-flex;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M6 7C6 5.343 7.343 4 9 4H15C16.657 4 18 5.343 18 7V17C18 18.657 16.657 20 15 20H9C7.343 20 6 18.657 6 17V7Z" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M9 8H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M9 12H15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M9 16H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Tumbledry</span>
+          </a>
+          <p>Premium cleaning and laundry service with expert handling, dependable turnaround, and a smooth pickup-to-delivery experience.</p>
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M14 8H16V4H13C10.8 4 9 5.8 9 8V10H7V14H9V20H13V14H16L17 10H13V8C13 7.45 13.45 7 14 7V8Z" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4L10.8 13.1L4.4 20H6.6L11.8 14.4L16 20H20L12.8 10.4L18.8 4H16.6L11.8 9.1L8 4H4Z" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Dry Cleaning</a><br>
+          <a href="#services">Shoe Cleaning</a><br>
+          <a href="#services">Steam Cleaning</a><br>
+          <a href="#services">Laundry</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>hello@tumbledry.com</p>
+          <p>+1 (555) 241-9088</p>
+          <p>Mon–Sat · 8:00 AM to 8:00 PM</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location</h4>
+          <p>128 Willow Avenue</p>
+          <p>Suite 4B</p>
+          <p>New York, NY 10001</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Tumbledry. All rights reserved.</span>
+        <span>Premium cleaning, pickup, and delivery service.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Thanks — your quote request has been received.
+  </div>
+
+  <script>
+    const header = document.getElementById('site-header');
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    const quoteForm = document.getElementById('quote-form');
+    const toast = document.getElementById('toast');
+    const year = document.getElementById('year');
+
+    year.textContent = new Date().getFullYear();
+
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    quoteForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      quoteForm.reset();
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+  </script>
+</body>
+</html>
